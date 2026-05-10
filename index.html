@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mother's Day 2026</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      cursor: pointer;
+      padding: 20px;
+    }
+
+    img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.5s ease;
+    }
+
+    .message {
+      color: white;
+      font-size: 4rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .hint {
+      margin-top: 20px;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container" onclick="nextStep()">
+  <div id="content">
+    <img src="https://i.imgur.com/y4NBWMl.jpeg" />
+    <div class="hint">Click Anywhere ❤️</div>
+  </div>
+</div>
+
+<script>
+  let step = 0;
+
+  function nextStep() {
+    const content = document.getElementById('content');
+
+    if(step === 0) {
+      content.innerHTML = `
+        <img src="https://i.imgur.com/zQuiDKR.jpeg" />
+        <div class="hint">Click Again ❤️</div>
+      `;
+    }
+    else if(step === 1) {
+      content.innerHTML = `
+        <img src="https://i.imgur.com/OdVJpV3.jpeg?1" />
+        <div class="hint">One More Click ❤️</div>
+      `;
+    }
+    else if(step === 2) {
+      content.innerHTML = `
+        <div class="message">
+          ❤️ We Love You !! ❤️
+        </div>
+      `;
+    }
+
+    step++;
+  }
+</script>
+
+</body>
+</html>
